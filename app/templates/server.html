@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create MCP Server</title>
+</head>
+<body>
+  <h2>Create MCP Server</h2>
+  <form id="mcp_server_form">
+    
+    <!-- Server Details -->
+    <label>Server Name:</label>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label>Description:</label>
+    <input type="text" id="description" name="description"><br><br>
+
+    <label>URL:</label>
+    <input type="text" id="url" name="url" required><br><br>
+
+    <label>Version:</label>
+    <input type="number" id="version" name="version" step="0.1" required><br><br>
+
+    <label>Tags (comma separated):</label>
+    <input type="text" id="tags" name="tags" placeholder="e.g. ai,ml,registry"><br><br>
+
+    <!-- Authentication Section -->
+    <h3>Authentication</h3>
+    <label>Auth Type:</label>
+    <input type="text" id="auth_type" name="auth_type" placeholder="e.g. API_KEY"><br><br>
+
+    <label>Token URL:</label>
+    <input type="text" id="token_url" name="token_url"><br><br>
+
+    <label>Scopes (comma separated):</label>
+    <input type="text" id="scopes" name="scopes" placeholder="e.g. read, write"><br><br>
+
+    <label>Headers (comma separated):</label>
+    <input type="text" id="headers" name="headers" placeholder="e.g. X-API-KEY=1234"><br><br>
+
+    <!-- Tools Section -->
+    <!-- <h3>Tools</h3>
+    <label>Tool ID:</label>
+    <input type="text" id="tool_id" name="tool_id"><br><br>
+
+    <label>Tool Name:</label>
+    <input type="text" id="tool_name" name="tool_name"><br><br>
+
+    <label>Tool Description:</label>
+    <input type="text" id="tool_description" name="tool_description"><br><br>
+
+    <label>Input Schema (JSON):</label>
+    <textarea id="tool_input_schema" name="tool_input_schema" rows="4" cols="50"></textarea><br><br>
+
+    <label>Output Schema (JSON):</label>
+    <textarea id="tool_output_schema" name="tool_output_schema" rows="4" cols="50"></textarea><br><br> -->
+
+    <label>Endpoint:</label>
+    <input type="text" id="tool_endpoint" name="tool_endpoint"><br><br>
+
+    <label>Method:</label>
+    <input type="text" id="tool_method" name="tool_method"><br><br>
+
+    <!-- <label>Authentication Required:</label>
+    <input type="checkbox" id="tool_auth_required" name="tool_auth_required"><br><br> -->
+
+    <label>Rate Limit:</label>
+    <input type="number" id="tool_rate_limit" name="tool_rate_limit"><br><br>
+
+    <!-- Resources Section -->
+    <!-- <h3>Resources</h3>
+    <label>Resource URI:</label>
+    <input type="text" id="resource_uri" name="resource_uri"><br><br> -->
+
+    <!-- <label>Resource Name:</label>
+    <input type="text" id="resource_name" name="resource_name"><br><br>
+
+    <label>Resource Description:</label>
+    <input type="text" id="resource_description" name="resource_description"><br><br>
+
+    <label>Mime Type:</label>
+    <input type="text" id="resource_mime_type" name="resource_mime_type"><br><br> -->
+
+    <!-- Prompts Section -->
+    <!-- <h3>Prompts</h3>
+    <label>Prompt Name:</label>
+    <input type="text" id="prompt_name" name="prompt_name"><br><br>
+
+    <label>Prompt Description:</label>
+    <input type="text" id="prompt_description" name="prompt_description"><br><br> -->
+
+    <!-- <label>Prompt Arguments (comma separated):</label>
+    <input type="text" id="prompt_arguments" name="prompt_arguments"><br><br> -->
+
+    <!-- Other fields -->
+    <h3>Other Fields</h3>
+    <label>Approval Status:</label>
+    <input type="text" id="approval_status" name="approval_status"><br><br>
+
+    <label>Provisioned Status:</label>
+    <input type="text" id="provisioned_status" name="provisioned_status"><br><br>
+
+    <label>Extensions:</label>
+    <input type="text" id="extensions" name="extensions"><br><br>
+
+    <input type="submit" value="Create Server">
+  </form>
+
+  <script>
+    document.getElementById("mcp_server_form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+    //   const auth = {
+    //     type: document.getElementById("auth_type").value,
+    //     token_url: document.getElementById("token_url").value,
+    //     scopes: document.getElementById("scopes").value.split(",").map(s => s.trim()),
+    //     headers: document.getElementById("headers").value.split(",").map(h => h.trim())
+    //   };
+
+    //   const tool = {
+    //     tool_id: document.getElementById("tool_id").value,
+    //     name: document.getElementById("tool_name").value,
+    //     description: document.getElementById("tool_description").value,
+    //     input_schema: JSON.parse(document.getElementById("tool_input_schema").value),
+    //     output_schema: JSON.parse(document.getElementById("tool_output_schema").value),
+    //     endpoint: document.getElementById("tool_endpoint").value,
+    //     method: document.getElementById("tool_method").value,
+    //     auth_required: document.getElementById("tool_auth_required").checked,
+    //     rate_limit: document.getElementById("tool_rate_limit").value
+    //   };
+
+    //   const resource = {
+    //     uri: document.getElementById("resource_uri").value,
+    //     name: document.getElementById("resource_name").value,
+    //     description: document.getElementById("resource_description").value,
+    //     mime_type: document.getElementById("resource_mime_type").value
+    //   };
+
+    //   const prompt = {
+    //     name: document.getElementById("prompt_name").value,
+    //     description: document.getElementById("prompt_description").value,
+    //     arguments: document.getElementById("prompt_arguments").value.split(",").map(arg => arg.trim())
+    //   };
+
+      const payload = {
+        name: document.getElementById("name").value,
+        description: document.getElementById("description").value,
+        url: document.getElementById("url").value,
+        version: parseFloat(document.getElementById("version").value),
+        tags: document.getElementById("tags").value.split(",").map(t => t.trim()),
+       // auth: auth,  // Include authentication object
+     //   tools: [tool],  // Send as array of tools
+       // resources: [resource],  // Send as array of resources
+        //prompts: [prompt],  // Send as array of prompts
+        approval_status: document.getElementById("approval_status").value,
+        provisioned_status: document.getElementById("provisioned_status").value,
+        extensions: document.getElementById("extensions").value
+      };
+
+      const response = await fetch("http://127.0.0.1:8000/registry/v1/server", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        alert("MCP Server created successfully!");
+      } else {
+        const err = await response.text();
+        alert("Failed: " + err);
+      }
+    });
+  </script>
+</body>
+</html>
